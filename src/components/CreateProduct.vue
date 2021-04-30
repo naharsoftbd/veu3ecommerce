@@ -99,7 +99,7 @@ export default {
     .then(json => {
       // set the response data
       data.value = json.products;
-     //router.push({ name: 'Dashboard'});
+     router.push({ name: 'Dashboard'});
      console.log(json.message);
 
     })
@@ -130,7 +130,7 @@ export default {
         formdata.append("price", model.value.product_price);
         formdata.append("sku", model.value.product_sku);
         formdata.append("description", model.value.description);
-        formdata.append("user_id",2);
+        formdata.append("user_id",localStorage.getItem("user_id"));
         fetchData(formdata);
         
       }
